@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  rust-learn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rust-learning
+
+    # Mount local workspace into the container
+    volumes:
+      # Main workspace, where are gathered all the exercices and projects
+      - .:/workspace
+      # Cache Cargo dependencies between runs (huge speedup)
+      - rust-cargo-cache:/root/.cargo
+      # Cache rust toolchain
+      - rust-rustup-cache:/root/.rustup
+    # Interactive terminal support
+    stdin_open: true
+    tty: true
+    # optional: if we build a project that serves locally later
+    ports:
+      - "8000:8000"
+      - "3000:3000"
+    working_dir: /workspace
+    #override command for interactive shell
+    command: /bin/bash  # to change into hellish, the main program
+# Named volumes for cargo/rustup caching
+volumes:
+  rust-cargo-cache:
+  rust-rustup-cache:
